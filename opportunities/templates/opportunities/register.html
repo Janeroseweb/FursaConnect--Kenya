@@ -1,0 +1,51 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | FursaConnect Kenya</title>
+    <link rel="stylesheet" href="{% static 'opportunities/style.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">FursaConnect Kenya</div>
+        <nav class="navlinks">
+            <a href="{% url 'home' %}">Home</a>
+        </nav>
+    </header>
+
+    <main class="opportunities">
+        <h1>Create Your Student Account</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+            <label for="account_type">choose your account type</label>
+            <select name="account_type" id="account_type">
+                <option value="student">Student</option>
+                <option value="graduate">Graduate</option>
+                <option value="job_seeker">Job Seeker</option>
+                <option value="professional">Professional</option>
+                <option value="employer">Employer</option>
+            </select>
+            {% if error %}
+            <p>{{ error }}</p>
+            {% endif %}
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p>Already have an account?
+            <a href="{% url 'login' %}">Log in</a>
+        </p>
+    </main>
+
+</body>
+
+</html>

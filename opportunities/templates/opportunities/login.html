@@ -1,0 +1,38 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | FursaConnect Kenya</title>
+    <link rel="stylesheet" href="{% static 'opportunities/style.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">FursaConnect Kenya</div>
+        <nav class="navlinks">
+            <a href="{% url 'home' %}">Home</a>
+        </nav>
+    </header>
+
+    <main class="opportunities">
+        <h1>Welcome Back to FursaConnect Kenya</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Log In</button>
+        </form>
+
+        <p>Don't have an account?
+            <a href="{% url 'register' %}">Create an account</a>
+        </p>
+    </main>
+
+</body>
+
+</html>

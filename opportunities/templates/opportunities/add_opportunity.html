@@ -1,0 +1,12 @@
+{% extends 'opportunities/base.html' %}
+
+{% block content %}
+<h2>Submit an Opportunity</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Submit Opportunity</button>
+</form>
+{% endblock %}
