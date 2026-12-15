@@ -33,6 +33,10 @@ ALLOWED_HOSTS = os.getenv(
     'localhost,127.0.0.1'
 ).split(',')
 
+CSRF_TRUSTED_ORIGINS = [
+    'https://fursaconnect-kenya-1.onrender.com',
+]
+
 
 # Application definition
 
