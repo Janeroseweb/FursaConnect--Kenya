@@ -1,12 +1,42 @@
 {% extends 'opportunities/base.html' %}
 
 {% block content %}
-<h2>Submit an Opportunity</h2>
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
+<div class="add-opportunity-container">
 
-    <button type="submit">Submit Opportunity</button>
-</form>
+    <div class="opportunity-card">
+
+        <div class="form-heading">
+            <span class="form-icon">FC</span>
+
+            <h1>Submit an Opportunity</h1>
+
+            <p>
+                Share an opportunity and help students discover
+                their next career move.
+            </p>
+        </div>
+
+        <form method="POST" class="opportunity-form">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="submit-opportunity-btn">
+                Publish Opportunity
+            </button>
+
+        </form>
+
+        <p class="form-note">
+            Thank you for helping students access new opportunities.
+        </p>
+
+    </div>
+
+</div>
+
 {% endblock %}

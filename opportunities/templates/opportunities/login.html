@@ -6,31 +6,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Student Login | FursaConnect Kenya</title>
+
     <link rel="stylesheet" href="{% static 'opportunities/style.css' %}">
 </head>
 
-<body>
+<body class="auth-page">
 
     <header class="navbar">
-        <div class="logo">FursaConnect Kenya</div>
+
+        <div class="logo">
+            FursaConnect <span>Kenya</span>
+        </div>
+
         <nav class="navlinks">
             <a href="{% url 'home' %}">Home</a>
         </nav>
+
     </header>
 
-    <main class="opportunities">
-        <h1>Welcome Back to FursaConnect Kenya</h1>
+    <main class="auth-container">
 
-        <form method="POST">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Log In</button>
-        </form>
+        <section class="auth-card">
 
-        <p>Don't have an account?
-            <a href="{% url 'register' %}">Create an account</a>
-        </p>
+            <div class="auth-icon">FC</div>
+
+            <h1>Welcome Back!</h1>
+
+            <p class="auth-subtitle">
+                Sign in to discover your next opportunity.
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                <div class="auth-form">
+                    {{ form.as_p }}
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Log In
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+                Don't have an account?
+                <a href="{% url 'register' %}">
+                    Create an account
+                </a>
+            </p>
+
+        </section>
+
     </main>
 
 </body>
