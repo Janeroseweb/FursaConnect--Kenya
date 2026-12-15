@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404,redirect
 from .models import Opportunity, UserProfile
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
-from .forms import OpportunityForm
+from .forms import OpportunityForm, UserProfileForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Q
@@ -12,6 +12,10 @@ def home(request):
     opportunities = Opportunity.objects.filter(is_verified=True)
 
     search_query = request.GET.get('q', '').strip()
+    selected_category = request.GET.get('category', '').strip()
+
+    if selected_category:
+        opportunities = opportunities.filter(category=selected_category)
 
     if search_query:
         opportunities = opportunities.filter(
@@ -28,7 +32,8 @@ def home(request):
         'opportunities/home.html',
         {
             'opportunities': opportunities,
-            'search_query': search_query
+            'search_query': search_query,
+            'selected_category': selected_category
         }
     )
 
@@ -113,3 +118,25 @@ def add_opportunity(request):
         form = OpportunityForm()
 
     return render(request, 'opportunities/add_opportunity.html', {'form': form})
+@login_required
+def my_profile(request):
+    profile, created = UserProfile.objects.get_or_create(
+        user=request.user,
+        defaults={'account_type': 'job_seeker'}
+    )
+
+    if request.method == 'POST':
+        form = UserProfileForm(request.POST, instance=profile)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Your profile has been updated.")
+            return redirect('my_profile')
+    else:
+        form = UserProfileForm(instance=profile)
+
+    return render(
+        request,
+        'opportunities/profile.html',
+        {'form': form, 'profile': profile}
+    )

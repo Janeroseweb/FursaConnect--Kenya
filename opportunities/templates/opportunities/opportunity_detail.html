@@ -11,8 +11,10 @@
 </head>
 
 <body>
+
     <header class="navbar">
         <div class="logo">FursaConnect Kenya</div>
+
         <nav class="navlinks">
             <a href="{% url 'home' %}">Home</a>
         </nav>
@@ -20,41 +22,57 @@
 
     <main>
         <section class="opportunity-detail">
+
             <h1>{{ opportunity.title }}</h1>
+
             <p>
                 <strong>Organization:</strong>
                 {{ opportunity.organization }}
             </p>
+
             <p>
                 <strong>Category:</strong>
-                {{ opportunity.category }}
+                {{ opportunity.get_category_display }}
             </p>
 
             <p>
                 <strong>Location:</strong>
                 {{ opportunity.location }}
             </p>
+
             <p>
                 <strong>Deadline:</strong>
                 {{ opportunity.deadline|default:"Not specified" }}
             </p>
-            </p>
+
             <p>
-                <strong>Description:</strong>
-
-                {{ opportunity.description|default:"No description available." }}
+                <strong>Verification:</strong>
+                {% if opportunity.is_verified %}
+                Verified
+                {% else %}
+                Not yet verified
+                {% endif %}
             </p>
 
-            {% if opportunity.application_link %}
-            <a href="{{ opportunity.application_link }}" target="_blank" rel="noopener noreferrer">
-                Apply Now
-            </a>
-            {% else %}
-            <p>Application link not available.</p>
-            {% endif %}
-
+            <div class="opportunity-description">
+                <h2>Opportunity Description</h2>
+                <p>
+                    {{ opportunity.description|default:"No description available." }}
+                </p>
             </div>
-            <a href="{% url 'home'%}">Back to Home</a>
+
+            <div class="opportunity-actions">
+                {% if opportunity.application_link %}
+                <a href="{{ opportunity.application_link }}" target="_blank" rel="noopener noreferrer">
+                    Apply Now
+                </a>
+                {% else %}
+                <p>Application link not available.</p>
+                {% endif %}
+            </div>
+
+            <a href="{% url 'home' %}">Back to Home</a>
+
         </section>
     </main>
 

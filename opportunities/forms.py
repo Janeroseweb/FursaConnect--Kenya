@@ -1,5 +1,5 @@
 from django import forms
-from .models import Opportunity
+from .models import Opportunity, UserProfile
 
 
 class OpportunityForm(forms.ModelForm):
@@ -24,4 +24,23 @@ class OpportunityForm(forms.ModelForm):
             'description': forms.Textarea(
                 attrs={'rows': 5}
             ),
+        }
+
+
+class UserProfileForm(forms.ModelForm):
+
+    class Meta:
+        model = UserProfile
+
+        fields = [
+            'full_name',
+            'university',
+            'course',
+            'skills',
+            'career_interests',
+        ]
+
+        widgets = {
+            'skills': forms.Textarea(attrs={'rows': 3}),
+            'career_interests': forms.Textarea(attrs={'rows': 3}),
         }

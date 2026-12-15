@@ -6,116 +6,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FursaConnect Kenya</title>
+    <meta name="description"
+        content="Discover verified internships, attachments, jobs, scholarships and volunteering opportunities in Kenya and beyond.">
+    <title>FursaConnect Kenya | Find Your Next Opportunity</title>
     <link rel="stylesheet" href="{% static 'opportunities/style.css' %}">
 </head>
 
 <body>
+
+    <!-- NAVIGATION -->
     <header class="navbar">
-        <div class="logo">FursaConnect Kenya</div>
+        <a href="{% url 'home' %}" class="logo">
+            Fursa<span>Connect</span> Kenya
+        </a>
 
         <nav class="navlinks">
             <a href="{% url 'home' %}">Home</a>
-
+            <a href="#categories">Explore</a>
             <a href="#opportunities">Opportunities</a>
 
             {% if user.is_authenticated %}
-            <span>Welcome</span>
+            <a href="{% url 'my_profile' %}">My Profile</a>
+
+            {% if user.userprofile.account_type == 'employer' or user.is_staff %}
+            <a href="{% url 'add_opportunity' %}">Add Opportunity</a>
+            {% endif %}
+
+            <span class="welcome">Welcome, {{ user.username }}!</span>
 
             <form method="POST" action="{% url 'logout' %}">
                 {% csrf_token %}
-                <button type="submit">Logout</button>
+                <button type="submit" class="logout-btn">Logout</button>
             </form>
             {% else %}
             <a href="{% url 'login' %}">Login</a>
-            <a href="{% url 'register' %}">Sign Up</a>
+            <a href="{% url 'register' %}" class="signup-btn">Sign Up</a>
             {% endif %}
         </nav>
     </header>
 
     <main>
+
+        <!-- HERO SECTION -->
         <section class="hero">
-            <h1>find your next opportunity</h1>
-            <p>Explore the latest opportunities that move your career forward.</p>
-            <form method="GET" action="{% url 'home' %}" class="search-box">
-                <input type="text" name="q" placeholder="Search for opportunities..." value="{{ search_query }}">
-                <button type="submit">Search</button>
-            </form>
-            <!-- Add more content here -->
-        </section>
-        <section class="opportunity-categories">
-            <h2>Explore Opportunities</h2>
-            <div class="category-grid">
-                <div class="category-card">
-                    <h3>Internships</h3>
-                    <p>Gain practical experience in your field.</p>
-                </div>
-                <div class="category-card">
-                    <h3>Attachments</h3>
-                    <p>Get attached to organizations for hands-on learning.</p>
-                </div>
-                <div class="category-card">
-                    <h3>Jobs</h3>
-                    <p>Start your professional journey with the right career move.</p>
-                </div>
-                <div class="category-card">
-                    <h3>Scholarships</h3>
-                    <p>Access funding opportunities for your education.</p>
-                </div>
-                <div class="category-card">
-                    <h3>Remote jobs</h3>
-                    <p>Work from anywhere and build your career.</p>
-                </div>
-                <div class="category-card">
-                    <h3>volunteering</h3>
-                    <p>Give back to the community and gain valuable experience.</p>
-                </div>
+            <div class="hero-content">
+
+                <span class="hero-label">YOUR FUTURE STARTS HERE</span>
+
+                <h1>
+                    Discover Opportunities.<br>
+                    Build Your Future.
+                </h1>
+
+                <p>
+                    Find internships, industrial attachments, jobs,
+                    scholarships and volunteering opportunities
+                    to take your career to the next level.
+                </p>
+
+                <form method="GET" action="{% url 'home' %}" class="search-box">
+                    <input type="text" name="q" placeholder="Search opportunities, organizations or locations..."
+                        value="{{ search_query }}">
+                    <button type="submit">Search Opportunities</button>
+                </form>
+
+                <p class="hero-note">
+                    Connecting talent to opportunities across Kenya and beyond.
+                </p>
+
             </div>
         </section>
-        <section class="opportunities" id="opportunities">
-            <h2>Latest Opportunities</h2>
-
-            {% for opportunity in opportunities %}
-            <div class="opportunity-card">
-                <h3><a href="{% url 'opportunity_detail' opportunity.id %}">{{ opportunity.title }}</a></h3>
-
-                <p><strong>Organization:</strong>
-                    {{ opportunity.organization }}
-                </p>
-
-                <p><strong>Category:</strong>
-                    {{ opportunity.category }}
-                </p>
-
-                <p><strong>Location:</strong>
-                    {{ opportunity.location }}
-                </p>
-
-                <p><strong>Deadline:</strong>
-                    {{ opportunity.deadline|default:"Not specified" }}
-                </p>
-
-                {% if opportunity.application_link %}
 
 
-                <a href="{{ opportunity.application_link }}">Apply Now</a>
+        <!-- CATEGORIES -->
+        <section class="opportunity-categories" id="categories">
 
-                {% endif %}
+            <div class="section-heading">
+                <span class="section-label">EXPLORE YOUR OPTIONS</span>
+                <h2>Opportunities for Everyone</h2>
+                <p>Find the right opportunity for your education and career journey.</p>
+            </div>
 
-                <a href="{% url 'opportunity_detail' opportunity.id %}">
-                    View Details
+            <div class="category-grid">
+
+                <a href="{% url 'home' %}?category=internship#opportunities" class="category-card">
+                    <h3>Internships</h3>
+                    <p>Gain practical experience and develop professional skills.</p>
+                    <span>Explore opportunities →</span>
+                </a>
+
+                <a href="{% url 'home' %}?category=attachment#opportunities" class="category-card">
+                    <h3>Attachments</h3>
+                    <p>Find industrial attachment opportunities and gain hands-on experience.</p>
+                    <span>Explore opportunities →</span>
+                </a>
+
+                <a href="{% url 'home' %}?category=job#opportunities" class="category-card">
+                    <h3>Jobs</h3>
+                    <p>Discover employment opportunities to grow your career.</p>
+                    <span>Explore opportunities →</span>
+                </a>
+
+                <a href="{% url 'home' %}?category=scholarship#opportunities" class="category-card">
+                    <h3>Scholarships</h3>
+                    <p>Access educational funding and scholarship opportunities.</p>
+                    <span>Explore opportunities →</span>
+                </a>
+
+                <a href="{% url 'home' %}?category=remote_job#opportunities" class="category-card">
+                    <h3>Remote Jobs</h3>
+                    <p>Discover flexible opportunities that connect you globally.</p>
+                    <span>Explore opportunities →</span>
+                </a>
+
+                <a href="{% url 'home' %}?category=volunteering#opportunities" class="category-card">
+                    <h3>Volunteering</h3>
+                    <p>Make an impact while developing valuable experience.</p>
+                    <span>Explore opportunities →</span>
                 </a>
 
             </div>
-            {% empty %}
-            <p>No opportunities available at the moment. Please check back later.</p>
-            {% endfor %}
         </section>
+
+
+        <!-- LATEST OPPORTUNITIES -->
+        <section class="opportunities" id="opportunities">
+
+            <div class="section-heading">
+                <span class="section-label">TAKE THE NEXT STEP</span>
+                <h2>{% if selected_category %}
+                    {{ selected_category|title }} Opportunities
+                    {% else %}
+                    Latest Opportunities
+                    {% endif %}
+                </h2>
+                <p>Explore opportunities and find one that matches your goals.</p>
+            </div>
+
+            <div class="opportunity-list">
+
+                {% for opportunity in opportunities %}
+
+                <div class="opportunity-card">
+
+                    <h3>
+                        <a href="{% url 'opportunity_detail' opportunity.id %}">
+                            {{ opportunity.title }}
+                        </a>
+                    </h3>
+
+                    <p>
+                        <strong>Organization:</strong>
+                        {{ opportunity.organization }}
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        {{ opportunity.category }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ opportunity.location }}
+                    </p>
+
+                    <p>
+                        <strong>Deadline:</strong>
+                        {{ opportunity.deadline|default:"Not specified" }}
+                    </p>
+
+                    <div class="opportunity-actions">
+
+                        <a href="{% url 'opportunity_detail' opportunity.id %}" class="details-btn">
+                            View Details
+                        </a>
+
+                        {% if opportunity.application_link %}
+                        <a href="{{ opportunity.application_link }}" target="_blank" rel="noopener noreferrer"
+                            class="apply-btn">
+                            Apply Now →
+                        </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="empty-state">
+                    <h3>No opportunities found</h3>
+                    <p>
+                        There are currently no matching opportunities.
+                        Please check back later.
+                    </p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
     </main>
 
-    <footer>
-        <p>&copy; 2026 FursaConnect Kenya. All rights reserved.</p>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h2>FursaConnect Kenya</h2>
+                <p>
+                    Connecting students, graduates and job seekers
+                    to opportunities that shape their future.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="#categories">Explore Opportunities</a>
+                <a href="#opportunities">Latest Opportunities</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 FursaConnect Kenya. All rights reserved.</p>
+        </div>
+
     </footer>
+
 </body>
 
 </html>

@@ -16,5 +16,9 @@ urlpatterns = [
         ),
          name='login'
          ),
+    path('logout/', auth_views.LogoutView.as_view(
+        template_name='opportunities/logout.html'
+    ), name='logout'),
     path('add-opportunity/', views.add_opportunity, name='add_opportunity'),
+    path('profile/', views.my_profile, name='my_profile'),
 ]

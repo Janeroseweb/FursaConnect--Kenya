@@ -1,0 +1,55 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | FursaConnect Kenya</title>
+    <link rel="stylesheet" href="{% static 'opportunities/style.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">FursaConnect Kenya</div>
+        <nav class="navlinks">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'my_profile' %}">My Profile</a>
+        </nav>
+    </header>
+
+    <main class="opportunity-detail">
+
+        <h1>My Profile</h1>
+
+        <p>Complete your profile to help us understand your career interests.</p>
+
+        {% if messages %}
+        {% for message in messages %}
+        <p>{{ message }}</p>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="profile-form">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="apply-btn">
+                Save Profile
+            </button>
+        </form>
+
+        <p>
+            <a href="{% url 'home' %}">Back to Home</a>
+        </p>
+
+    </main>
+
+</body>
+
+</html>
